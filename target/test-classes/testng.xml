@@ -1,0 +1,36 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="REST API Automation Suite" verbose="1" parallel="methods" thread-count="3">
+
+    <listeners>
+        <listener class-name="com.framework.listeners.ExtentReportListener"/>
+        <listener class-name="com.framework.listeners.RetryListener"/>
+    </listeners>
+
+    <!-- Smoke Tests -->
+    <test name="Smoke Tests" preserve-order="true">
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.framework.tests.UserApiTest"/>
+            <class name="com.framework.tests.PostApiTest"/>
+        </classes>
+    </test>
+
+    <!-- Regression Tests -->
+    <test name="Regression Tests" preserve-order="true">
+        <groups>
+            <run>
+                <include name="regression"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.framework.tests.UserApiTest"/>
+            <class name="com.framework.tests.PostApiTest"/>
+            <class name="com.framework.tests.AuthApiTest"/>
+        </classes>
+    </test>
+
+</suite>
